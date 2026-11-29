@@ -288,6 +288,13 @@ function runGame() {
         stepWorld(STEP, drive);
         accumulator -= STEP;
       }
+    } else if (screen === SCREEN_TITLE) {
+      // The title backdrop is alive: the demo scene settles under its own physics, but
+      // nothing scores and no goal can complete before the player starts.
+      while (accumulator >= STEP) {
+        stepPhysics(world, STEP, 0, null);
+        accumulator -= STEP;
+      }
     } else {
       accumulator = 0;
     }
